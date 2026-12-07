@@ -8,7 +8,7 @@ Independent audit of the main convergence theorem (Theorem 3.6) in Microsoft Res
 
 ## Separate Verdicts
 
-- **Mathematical correctness:** Theorem 3.6 is false as stated for the row- and column-normalization maps. A period-2 orbit exists. Support feasibility is the repair for this particular problem, not necessarily for an arbitrary pair of norms.
+- **Mathematical correctness:** Theorem 3.6 is false as stated for the row- and column-normalization maps. A period-2 orbit exists with \(\delta>0\). A valid weaker theorem holds for any norms satisfying Assumption 3.3: the alternating projections converge to the common fixed-point set if and only if the limiting successive distance \(\delta=0\). Support feasibility is a sufficient condition that forces \(\delta=0\) for these particular maps, not necessarily for an arbitrary pair of norms.
 - **Downstream implications:** No experimental impact established. Dense gradients are a plausible sufficient condition, not a verified description of every training step.
 - **Novelty:** The support obstruction is classical Sinkhorn theory. The application-specific observation (omitted feasibility hypothesis plus explicit orbit) appears new. No prior errata located.
 - **Publication readiness:** Ready for human review after the tightened distinctions.
@@ -29,4 +29,4 @@ python3 code/verify_audit.py
 
 ## Limitations
 
-See white paper Section 7. Do not infer that published training runs are invalid.
+See white paper Section 8. Do not infer that published training runs are invalid.
