@@ -14,7 +14,7 @@ We exhibit an explicit 3×3 counterexample in which the row- and column-normaliz
 
 The proof contains an equality (Appendix B.2, printed page 22/23) that replaces an inner product of two limiting states by a self-inner-product; this step does not follow from the preceding assumptions when the supports are incompatible. The obstruction for these particular maps is classical: the first two rows demand total squared mass 6 while their only supported column has capacity 3. This is a support-feasibility failure of the type studied in Sinkhorn scaling theory. Support feasibility repairs the row/column case; it is not claimed as the repair for every pair of norms.
 
-The mathematical theorem is false as stated for the row- and column-normalization maps that instantiate it. The repair for this particular pair of maps is a support-feasibility condition (in the classical Sinkhorn sense) guaranteeing that the only cluster points are fixed points. That condition is not automatically the correct repair for the theorem’s fully arbitrary pair of norms; those may require different hypotheses. No experimental impact has been established. Dense gradients supply a plausible sufficient condition under which the missing hypothesis holds, but they have not been verified as a description of every training step. No prior errata were located.
+The mathematical theorem is false as stated for the row- and column-normalization maps that instantiate it. A valid weaker theorem holds for any norms satisfying Assumption 3.3: successive distances converge to a limit δ≥0, and the sequence reaches the common fixed-point set if and only if δ=0. The counterexample has δ>0 while the fixed-point set is nonempty. For the specific row- and column-normalization maps, the classical Sinkhorn support-feasibility condition is a sufficient criterion that forces δ=0. That condition is not claimed for arbitrary norms. No experimental impact has been established. Dense gradients supply a plausible sufficient condition under which the missing hypothesis holds, but they have not been verified as a description of every training step. No prior errata were located.
 
 ## 1. Introduction
 
@@ -69,13 +69,27 @@ and conclude \(x_1 = x_2\).
 
 The middle equality does not follow when the supports of the two matrices are incompatible. In the counterexample the first two rows of any matrix in the orbit can place mass only in the first column, yet that column has Euclidean capacity 3 while the two rows together require total squared mass 6 after normalization. The resulting cluster points remain distinct, and the inner-product identity fails.
 
-## 4. Relation to Sinkhorn Scaling
+## 4. A Valid Weaker Theorem
+
+Under Assumption 3.3 each normalized projection \(P_{g_i}\) is the nearest-point projection onto the compact set
+\[
+K_i = \{z : g_i(z)=1,\ \|z\|_2=c\}.
+\]
+The successive distances \(\|x_{n+1}-x_n\|\) are therefore nonincreasing and converge to some limit \(\delta\ge 0\). Every limiting adjacent pair is mutually nearest in the two sets \(K_1\) and \(K_2\).
+
+Convergence of the sequence to the common fixed-point set \(F=K_1\cap K_2\) occurs if and only if \(\delta=0\). When \(\delta>0\) the trajectory converges to a period-2 orbit of mutually nearest points that are not fixed points.
+
+This is the precise distinction missed by the original argument: the existence of a nonempty fixed-point set does not force \(\delta=0\). The counterexample of Section 2 has \(\delta=\sqrt{18-12\sqrt{2}}>0\) while \(F\) is nonempty, confirming that the implication fails in general.
+
+The statement is a direct consequence of classical alternating-projection theory for compact sets (see, e.g., the mutual-nearest-point characterization of limit cycles). It supplies a valid, weaker replacement for Theorem 3.6 that holds for any pair of norms satisfying Assumption 3.3. The Sinkhorn support-feasibility condition of Section 5 is then a sufficient criterion, specific to the row- and column-normalization maps, that forces \(\delta=0\).
+
+## 5. Relation to Sinkhorn Scaling
 
 The entrywise-square matrix of the support of \(W\) is a nonnegative matrix with the same zero pattern. Classical Sinkhorn theory (Sinkhorn & Knopp 1967, and subsequent support conditions) states that finite positive diagonal scalings exist if and only if the support is fully indecomposable (or, more weakly, that every positive submatrix has positive permanent in the bipartite sense). When the support is a direct sum of two rectangular blocks of incompatible aspect ratios, no common positive scaling exists that equalizes all row and column sums. The period-2 orbit is the discrete manifestation of this infeasibility under the alternating normalization maps.
 
 The missing hypothesis for the row- and column-normalization instantiation is a support-feasibility condition (in the sense of Sinkhorn scaling) ensuring that the only cluster points of the alternating maps are fixed points. This is the appropriate repair for the maps actually used in the paper; it is not claimed to be the universal repair for every pair of norms satisfying Assumption 3.3. With that hypothesis the remainder of the argument for these maps is standard. No experimental impact on the published LLM runs has been established. Dense, approximately full-support gradients are a plausible sufficient condition, not a verified property of every training step.
 
-## 5. Generalization
+## 6. Generalization
 
 The same construction works for the block family whose support is
 \[
@@ -83,21 +97,21 @@ The same construction works for the block family whose support is
 \]
 whenever \(1\le a,b<n\) and \(a\neq b\). The two blocks demand incompatible mass-to-capacity ratios; the alternating row/column normalizations produce a persistent positive separation. Exact symbolic and numeric checks for several \((n,a,b)\) confirm the separation. Strictly positive random matrices converge rapidly to near-fixed-points, serving as a well-conditioned control.
 
-## 6. Downstream Implications and Literature
+## 7. Downstream Implications and Literature
 
 The counterexample falsifies the general convergence claim of Theorem 3.6 when instantiated with the paper’s row- and column-normalization maps. No experimental impact has been established. Dense gradients are a plausible sufficient condition under which the missing hypothesis holds, but they have not been verified as a description of every training step. No errata, corrections, or prior discussions of this gap were located in the NeurIPS 2025 proceedings, the arXiv preprint, or the surrounding literature.
 
 The support obstruction itself is classical Sinkhorn theory; the contribution is the observation that the published convergence theorem omits the necessary feasibility hypothesis and the explicit construction of a period-2 orbit inside the exact normalization maps used by the paper.
 
-## 7. Limitations
+## 8. Limitations
 
 - The counterexample is low-dimensional and sparse; it does not imply failure of the optimizer on the dense gradient matrices arising in practice.
 - We did not re-prove the theorem under the corrected hypothesis; the diagnosis of the missing step is given.
 - Zero-row/column extensions were not required for the counterexample (none occur).
 
-## 8. Conclusions
+## 9. Conclusions
 
-Theorem 3.6 is false as stated for the row- and column-normalization maps. The precise missing hypothesis for these maps is a support-feasibility condition (classical Sinkhorn theory) ensuring that the only cluster points are fixed points. That condition is the repair for this particular problem; it is not necessarily the correct repair for an arbitrary pair of norms. With the hypothesis the remainder of the argument for the paper’s maps is standard. No experimental impact has been established.
+Theorem 3.6 is false as stated for the row- and column-normalization maps. A valid weaker theorem holds for any norms satisfying Assumption 3.3: the alternating projections converge to the common fixed-point set if and only if the limiting successive distance \(\delta=0\). The counterexample shows that \(\delta\) may be strictly positive even when the fixed-point set is nonempty. For the specific row- and column-normalization maps, the classical Sinkhorn support-feasibility condition is a sufficient criterion that forces \(\delta=0\). That condition is not claimed for arbitrary norms. No experimental impact has been established.
 
 ## Bibliography
 
