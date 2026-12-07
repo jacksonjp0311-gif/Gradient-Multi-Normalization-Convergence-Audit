@@ -1,0 +1,50 @@
+{
+  "main_counterexample": {
+    "C(X)_equals_Y": true,
+    "R(Y)_equals_X": true,
+    "norm_X_sq": 8.999999999999998,
+    "norm_Y_sq": 8.999999999999998,
+    "inner_XY": 8.48528137423857,
+    "expected_inner": 8.485281374238571,
+    "dist_sq": 1.0294372515228594,
+    "expected_dist_sq": 1.0294372515228574,
+    "lower_bound_dist": 1.0146118723545754,
+    "no_zero_rows_cols": true
+  },
+  "block_examples": [
+    {
+      "n": 4,
+      "a": 2,
+      "b": 1,
+      "final_pair_dist": 1.0442095377604128,
+      "norms": [
+        15.999999999999996,
+        16.0
+      ]
+    },
+    {
+      "n": 5,
+      "a": 2,
+      "b": 1,
+      "final_pair_dist": 1.103108437503541,
+      "norms": [
+        25.000000000000004,
+        25.000000000000007
+      ]
+    },
+    {
+      "n": 3,
+      "a": 1,
+      "b": 2,
+      "final_pair_dist": 1.0146118723545763,
+      "norms": [
+        8.999999999999998,
+        9.0
+      ]
+    }
+  ],
+  "positive_control": {
+    "note": "strictly positive matrix converges in practice to near fixed point",
+    "dist_after_20": 3.481681596827777e-08
+  }
+}
